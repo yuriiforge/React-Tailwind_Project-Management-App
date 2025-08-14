@@ -1,0 +1,29 @@
+import { useImperativeHandle, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import CustomButton from './CustomButton';
+
+const Modal = ({ children, ref, buttonCaption }) => {
+  const dialog = useRef(null);
+  useImperativeHandle(ref, () => {
+    return {
+      open() {
+        dialog.current.showModal();
+      },
+    };
+  });
+
+  return createPortal(
+    <dialog
+      ref={dialog}
+      className="backdrop:bg-stone-900/90 p-4 rounded-md shadow-md"
+    >
+      {children}
+      <form method="dialog" className="mt-4 text-right">
+        <CustomButton>{buttonCaption}</CustomButton>
+      </form>
+    </dialog>,
+    document.getElementById('modal-root')
+  );
+};
+
+export default Modal;
