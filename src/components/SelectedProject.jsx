@@ -1,4 +1,12 @@
-const SelectedProject = ({ project, onDeleteProject }) => {
+import Tasks from './Tasks';
+
+const SelectedProject = ({
+  project,
+  onDeleteProject,
+  onAddTask,
+  onDeleteTask,
+  tasks,
+}) => {
   const formattedDate = new Date(project.dueDate).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'short',
@@ -24,7 +32,7 @@ const SelectedProject = ({ project, onDeleteProject }) => {
           {project.description}
         </p>
       </header>
-      TASKS
+      <Tasks onAddTask={onAddTask} onDeleteTask={onDeleteTask} tasks={tasks} />
     </div>
   );
 };
