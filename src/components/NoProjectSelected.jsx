@@ -1,7 +1,7 @@
 import noProjectImage from '../assets/no-projects.png';
 import CustomButton from './CustomButton';
 
-const NoProjectSelected = () => {
+const NoProjectSelected = ({ onStartAddProject }) => {
   return (
     <div className="mt-2 text-center w-2/3">
       <img
@@ -16,7 +16,7 @@ const NoProjectSelected = () => {
         Select a project or get started with a new one
       </p>
       <p className="mt-8">
-        <CustomButton>Create new project</CustomButton>
+        <CustomButton onClick={onStartAddProject}>+ Add Project</CustomButton>
       </p>
     </div>
   );
