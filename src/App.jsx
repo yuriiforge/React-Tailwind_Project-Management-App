@@ -10,7 +10,7 @@ function App() {
     projects: [],
   });
 
-  const handleAddProject = () => {
+  const handleStartAddProject = () => {
     setProjectsState((prevProjectsState) => {
       return {
         ...prevProjectsState,
@@ -19,13 +19,28 @@ function App() {
     });
   };
 
+  const handleAddProject = (projectData) => {
+    setProjectsState((prevProjectsState) => {
+      const newProject = {
+        id: Math.random(),
+        ...projectData,
+      };
+      return {
+        ...prevProjectsState,
+        projects: [...prevProjectsState.projects, newProject],
+      };
+    });
+  };
+
+  console.log(projectsState.projects);
+
   return (
     <main className="h-screen my-8 flex gap-8">
-      <ProjectsSidebar onStartAddProject={handleAddProject} />
+      <ProjectsSidebar onStartAddProject={handleStartAddProject} />
       {projectsState.selectedProject === null ? (
-        <NewProject />
+        <NewProject onAdd={handleAddProject} />
       ) : (
-        <NoProjectSelected onStartAddProject={handleAddProject} />
+        <NoProjectSelected onStartAddProject={handleStartAddProject} />
       )}
     </main>
   );
